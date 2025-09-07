@@ -1,0 +1,436 @@
+$primary-color: #0d274d;
+$accent-color: #00bceb;
+$success-color: #0e9a0b;
+$text-color: #282828;
+$white: #fff;
+$font-main: Arial, sans-serif;
+$font-heading: "Montserrat", sans-serif;
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin list-reset {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@mixin responsive($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (max-width: 992px) {
+      @content;
+    }
+  }
+  @if $breakpoint == mobile {
+    @media (max-width: 768px) {
+      @content;
+    }
+  }
+  @if $breakpoint == small-mobile {
+    @media (max-width: 480px) {
+      @content;
+    }
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-main;
+  background-color: $white;
+  color: $text-color;
+  line-height: 1.5;
+
+  min-height: 100vh;
+  @include flex-center;
+}
+
+.wells-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  width: 928px;
+  height: 452px;
+  box-shadow: 0px 4px 4px 0px #00000040;
+  border: 0.5px solid $primary-color;
+
+  @include responsive(tablet) {
+    border: none;
+    box-shadow: none;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    gap: 20px;
+    padding: 15px;
+    align-self: center; 
+  }
+
+  @include responsive(mobile) {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+    height: auto;
+    padding: 0;
+    gap: 0;
+    margin: 0 auto; 
+    align-self: center; 
+    border: 0.5px solid $primary-color;
+    box-shadow: 0px 4px 4px 0px #00000040; 
+
+    overflow: hidden;
+  }
+
+}
+.well-border {
+  border: 0.5px solid $primary-color;
+}
+
+.well-block {
+  flex: 1;
+  min-width: 300px;
+  max-width: 380px;
+  overflow: hidden;
+  background: $white;
+
+  @include responsive(tablet) {
+    min-width: 280px;
+    max-width: 100%;
+    flex: 0 0 calc(50% - 20px);
+    margin-bottom: 20px;
+  }
+
+  @include responsive(mobile) {
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    flex: none;
+    margin-bottom: 0;
+  }
+}
+
+.well-header {
+  background-color: $primary-color;
+  color: $white;
+  padding: 15px;
+  text-align: center;
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+
+  @include responsive(tablet) {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  @include responsive(mobile) {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  @include responsive(small-mobile) {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+.well-block:nth-child(2) .well-header {
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+
+  @include responsive(tablet) {
+    border-right: none;
+    border-left: none;
+  }
+
+  @include responsive(mobile) {
+    border-right: none;
+    border-left: none;
+  }
+
+  @include responsive(small-mobile) {
+    border-right: none;
+    border-left: none;
+  }
+}
+
+.info-block {
+  height: 217px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include responsive(mobile) {
+    height: auto;
+    min-height: 217px;
+  }
+}
+
+.advantages-list {
+  @include list-reset;
+  padding: 20px 0 0 15px;
+  min-height: 100px;
+
+  @include responsive(mobile) {
+    padding: 15px 0 0 15px;
+    min-height: auto;
+  }
+
+  li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 11px;
+    font-family: $font-main;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 21px;
+    max-width: 250px;
+
+    @include responsive(mobile) {
+      font-size: 14px;
+      line-height: 20px;
+      max-width: 100%;
+    }
+
+    @include responsive(small-mobile) {
+      font-size: 13px;
+      padding-left: 25px;
+    }
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 18px;
+      height: 18px;
+      background-color: $success-color;
+      mask: url("./check-icon.svg") no-repeat center;
+      -webkit-mask: url("./check-icon.svg") no-repeat center;
+
+      @include responsive(small-mobile) {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}
+
+.two-price {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: -18px;
+
+  @include responsive(mobile) {
+    gap: 12px;
+    margin-top: -15px;
+  }
+}
+
+.price-block {
+  text-align: center;
+  padding: 0 0 18px 0;
+  position: relative;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  @include responsive(mobile) {
+    height: auto;
+    padding: 15px 0;
+  }
+
+  .price-title {
+    font-family: $font-main;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 21px;
+    margin-bottom: 4px;
+
+    @include responsive(mobile) {
+      font-size: 14px;
+    }
+  }
+
+  .price-value {
+    font-family: $font-main;
+    font-weight: 900;
+    font-size: 20px;
+    line-height: 26px;
+    color: $success-color;
+
+    @include responsive(mobile) {
+      font-size: 18px;
+    }
+  }
+
+  .price-unit {
+    font-family: $font-main;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 26px;
+    color: $text-color;
+
+    @include responsive(mobile) {
+      font-size: 13px;
+    }
+  }
+}
+
+.depths-block {
+  padding: 17px 15px 17px 15px;
+
+  @include responsive(mobile) {
+    padding: 15px;
+  }
+}
+
+.depths-list-block {
+  height: 90px;
+
+  @include responsive(mobile) {
+    height: auto;
+    min-height: 90px;
+  }
+}
+
+.depths-list {
+  @include list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+  margin-bottom: 15px;
+  justify-content: space-between;
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 18px;
+    width: 238px;
+    height: 0px;
+    background-color: $accent-color;
+    border: 1px solid $accent-color;
+    opacity: 1;
+    transform: rotate(0deg);
+
+    @include responsive(tablet) {
+      width: calc(100% - 36px);
+      left: 18px;
+    }
+
+    @include responsive(mobile) {
+      width: calc(100% - 36px);
+      left: 18px;
+    }
+
+    @include responsive(small-mobile) {
+      left: 15px;
+      width: calc(100% - 30px);
+    }
+  }
+
+  li {
+    flex: 0 0 50%;
+    padding: 5px 0;
+    position: relative;
+    padding-left: 20px;
+    font-family: $font-main;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+    text-decoration: underline;
+    cursor: pointer;
+
+    @include responsive(small-mobile) {
+      font-size: 14px;
+      padding-left: 18px;
+    }
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      background-image: url("./Vector.svg");
+      background-repeat: no-repeat;
+      background-position: center;
+
+      @include responsive(small-mobile) {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: $accent-color;
+    }
+  }
+}
+
+// Кнопка
+.show-all-btn {
+  display: block;
+  width: 100%;
+  background-color: $accent-color;
+  color: $white;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-family: Arial;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 21px;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 12px;
+
+  @include responsive(mobile) {
+    font-size: 16px;
+    padding: 10px;
+    margin-top: 15px;
+  }
+
+  @include responsive(small-mobile) {
+    font-size: 15px;
+    padding: 8px;
+  }
+
+  &:hover {
+    box-shadow: 0px 4px 4px 0px #00000040;
+  }
+}
+
+@media (max-width: 992px) {
+  .wells-section {
+    flex-wrap: wrap;
+  }
+
+  .well-block {
+    flex: 0 0 calc(50% - 15px);
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .well-block {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+  }
+}
